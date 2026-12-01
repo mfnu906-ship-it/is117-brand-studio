@@ -166,7 +166,7 @@ These methods provide useful ideas without fake scarcity, misleading discounts, 
    **Check:** Select a size, add the shirt, and confirm the bag shows the correct item, size, quantity, and calculated subtotal.
 
 5. **Complete and revisit a demo checkout.** As a shopper, I want to confirm a demo order and see its reference and total so I know what the checkout would look like.  
-   **Check:** Use fictional demo data on GitHub Pages, submit the demo checkout, and confirm that the page shows an order reference and calculated total. Refresh the page and confirm that the same reference and total are restored rather than generating a new order.
+   **Check:** First try to check out with an empty bag and confirm that a helpful message appears and no order is created. Then use fictional demo data on GitHub Pages, submit the demo checkout, and confirm that the page shows an order reference and calculated total. Refresh the page and confirm that the same reference and total are restored rather than generating a new order.
 
 ### Demo checkout, JavaScript, and storage
 
@@ -198,6 +198,14 @@ I will ask AI to review one decision at a time, beginning with the shopper and d
 A classmate will be asked to explain one user story in their own words and describe how they would test it. I will record the classmate’s actual comment, identify what I changed or chose not to change, and update this plan based on that feedback. I will not invent feedback or mark this review complete before it happens.
 
 After receiving feedback, I will link the related GitHub issue number in the commit or pull request, ask the reviewer to retry the revised story, and close the issue only after the follow-up review. If I am waiting for a reviewer, I will record the request and contact Professor Williams as instructed.
+
+### Peer feedback received — Review 2
+
+A classmate reviewed User Story 5 and said the story clearly explains that a shopper should be able to complete a demo order and recover the same order reference and total after refreshing. The classmate described testing by selecting a shirt size, adding it to the demo bag, completing checkout with fictional data, recording the reference and total, refreshing, and checking that both values remain unchanged.
+
+**Suggestion:** Add an empty-shopping-bag check so checkout is blocked and a helpful message appears when no shirt has been added.
+
+**Decision: Accepted.** I added this empty-bag scenario to Story 5's acceptance check because it prevents an empty order from being created and gives the shopper clear guidance. The classmate's feedback was a plan review; the implemented checkout has not yet been tested.
 
 ### Current scope and next work
 
