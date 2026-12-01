@@ -125,3 +125,81 @@ Learner-reported style-guide accuracy review: the learner opened the live PUREFO
 ## Later
 
 No follow-up is selected. After keeping `BRAND-001`, choose one next cycle: perhaps a brand story, a supported fit guide, or richer demo-bag behavior. Agree its scope and add one new spec ID at that time.
+
+## Review 2 — Plan
+
+### Shopper, promise, and store direction
+
+PUREFORM is for young adults ages 18–25, especially college students who like minimalist fashion. The primary shopper wants a simple, comfortable, affordable T-shirt for school, spending time with friends, and everyday activities. The shirt should be easy to match with different outfits.
+
+The brand promise is: “PUREFORM promises comfortable, affordable, and simple everyday T-shirts that make it easy for young adults to look good and feel confident without spending too much.”
+
+The T-shirt research reviewed UNIQLO, H&M, and Cotton On. Those sites informed the decision to make product information easy to find, use clear product images, and show everyday styling ideas. These observations are website comparisons, not customer interviews or proof of customer preferences.
+
+### Two design directions
+
+**Direction A — Modernist (chosen).** Use a clean layout, neutral colors with the existing rust-red accent, simple typography, open spacing, a clear product image, and an easy-to-find shopping action. This keeps attention on the shirt and makes the information easier to scan.
+
+**Direction B — Postmodernist (alternative).** Use a more expressive layout, stronger visual contrasts, and more varied graphic elements to create a playful first impression. This could attract attention, but it may compete with the product details and make the page feel less simple.
+
+Both directions are intended for the same shopper and the same T-shirt. The product, headline, supporting message, and main shopping action should stay the same when comparing the designs so the visual direction is the main difference. Modernist is the final choice because it fits PUREFORM’s simple and approachable identity.
+
+### Two honest persuasion methods
+
+1. **Reciprocity:** Offer a free styling tip, such as pairing a white T-shirt with denim and a layer the shopper already owns. The tip is available without buying, signing up, or making a commitment.
+2. **Consistency:** Offer optional style goals such as “Keep my outfit simple” and “Match this with clothes I own.” Show a related styling suggestion after a shopper chooses a goal. Choosing a goal is not required to view or buy the shirt.
+
+These methods provide useful ideas without fake scarcity, misleading discounts, pressure, or unsupported product claims.
+
+### User stories and acceptance checks
+
+1. **View the shirt.** As a shopper, I want to see the T-shirt image and product details so I can decide whether it suits my everyday style.  
+   **Check:** Open the storefront and confirm that the image, price, description, and shopping action are visible and understandable.
+
+2. **Choose a size.** As a shopper, I want to select my size so I can add the size I want to the demo bag.  
+   **Check:** Select each available size and confirm the selected option is visibly indicated. Try adding without selecting a size and confirm that a helpful message appears and no item is added.
+
+3. **Get a styling idea.** As a shopper, I want optional outfit suggestions so I can picture how to wear the shirt.  
+   **Check:** Select each style goal and confirm its matching suggestion appears. Leave the goals unselected and confirm that shopping still works.
+
+4. **Review the demo bag.** As a shopper, I want to add the selected shirt to my bag so I can review the item before checkout.  
+   **Check:** Select a size, add the shirt, and confirm the bag shows the correct item, size, quantity, and calculated subtotal.
+
+5. **Complete and revisit a demo checkout.** As a shopper, I want to confirm a demo order and see its reference and total so I know what the checkout would look like.  
+   **Check:** Use fictional demo data on GitHub Pages, submit the demo checkout, and confirm that the page shows an order reference and calculated total. Refresh the page and confirm that the same reference and total are restored rather than generating a new order.
+
+### Demo checkout, JavaScript, and storage
+
+The current storefront has a temporary demo bag; it does not currently create orders, save a bag between visits, take payments, or provide a checkout. A persistent demo checkout is planned work, not an existing feature.
+
+For the planned demonstration, JavaScript will validate the selected demo item and size, calculate the total from the displayed demo price and quantity, create an order reference once, and save the order object in the browser’s `localStorage`. The saved object will include only the demo order reference, product identifier, selected size, quantity, and total. On reload, JavaScript will read that same saved object and display its reference and total. It should not create a new reference simply because the confirmation page reloads. A clear-demo-order control can remove the saved test order when starting another test.
+
+GitHub Pages can host the static demonstration, while `localStorage` provides browser-side persistence for this limited example. This is not a real order-processing system: it will not take payment, transmit an order to a business, or store real customer details. A real checkout would need a secure server-side system and a properly reviewed payment provider.
+
+### React documentary connection
+
+The React documentary helped me understand the idea of dividing a page into reusable components and updating the interface when information changes. In a React version of PUREFORM, possible components would include the navigation, product card, size selector, styling suggestion, bag summary, and checkout confirmation. State is information that can change while someone uses the site. For example, the selected size, chosen style goal, and bag contents can change after a shopper interacts with the page. The interface should reflect those changes. The current project uses HTML, CSS, and JavaScript; React is a concept I can explain and a possible future implementation, not a framework already added to this project.
+
+### Implementation tools and AI review
+
+I plan to continue with the existing HTML, CSS, and JavaScript storefront rather than replace the project with a new framework. This is the most direct choice because the current site already uses that setup and the planned interactions can be added without rebuilding the whole project. GitHub Pages is the planned static hosting option, and browser `localStorage` is suitable for saving fictional demo-order data in this classroom prototype.
+
+I will ask AI to review one decision at a time, beginning with the shopper and design comparison, then the stories and acceptance checks, and then the demo checkout and privacy plan. I will read each suggestion, compare it with the project requirements and current code, and revise or decline suggestions that do not fit. I will not ask for implementation code until I have reviewed the plan.
+
+### Accessibility, mobile, privacy, and measurement checks
+
+- **Keyboard check:** Use Tab and Shift+Tab to move through navigation, style-goal choices, size controls, bag actions, and checkout controls. Confirm the focus is visible and controls can be used without a mouse.
+- **Phone check:** Test the storefront and planned checkout at a narrow mobile viewport. Confirm text is readable, buttons are usable, product information is not cut off, and there is no unintended horizontal scrolling.
+- **Privacy:** Use fictional demo information only. Do not request or store real names, addresses, passwords, or payment-card details. Do not describe the prototype as a real payment or ordering service.
+- **Measurement:** One useful measure is the number of demo checkout attempts that reach the confirmation page. A simple event counter could record the checkout-start and confirmation events during a test. Google Analytics is another possible tool if configured appropriately, but no measurement results are claimed because this plan has not yet been measured.
+
+### Peer feedback and revision record
+
+A classmate will be asked to explain one user story in their own words and describe how they would test it. I will record the classmate’s actual comment, identify what I changed or chose not to change, and update this plan based on that feedback. I will not invent feedback or mark this review complete before it happens.
+
+After receiving feedback, I will link the related GitHub issue number in the commit or pull request, ask the reviewer to retry the revised story, and close the issue only after the follow-up review. If I am waiting for a reviewer, I will record the request and contact Professor Williams as instructed.
+
+### Current scope and next work
+
+The current project already has the PUREFORM storefront, style guide, optional styling ideas, size selector, and temporary demo bag. The persistent demo checkout described above is planned work and still needs to be implemented and tested. Real payments, customer accounts, shipping, and real customer-data collection are outside this classroom demonstration.
+
