@@ -1421,3 +1421,46 @@ legend {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
+/* PUREFORM demo checkout */
+.checkout-section {
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.checkout-details {
+  display: grid;
+  gap: 1rem;
+  max-width: 520px;
+}
+
+.checkout-summary {
+  padding: 1.25rem;
+  background: var(--color-soft);
+  border-radius: 8px;
+}
+
+.checkout-total {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.checkout-message {
+  margin: 0;
+}
+
+.checkout-confirmation {
+  padding: 1.5rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+}
+
+.checkout-confirmation h3 {
+  margin-top: 0;
+}
+
+.checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
