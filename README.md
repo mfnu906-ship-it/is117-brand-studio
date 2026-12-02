@@ -2,7 +2,7 @@
 
 **PUREFORM's Modernist brand direction centers on a promise of simple, affordable everyday T-shirts.** This project applies its audience hypotheses, Everyman character, friendly voice, original geometric P logo, neutral palette with rust-red accents, and two optional styling features to a working storefront and live style guide.
 
-BRAND-001 is complete and merged into `main` through [PR #2](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/2). The T-shirt research page and documentation were added through [PR #4](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/4), and the studio logo alt-text correction was merged through [PR #8](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/8). The audience remains a hypothesis, and comfort and affordability claims have not been validated by customer research. The page uses fictional demo product data; the demo bag does not take payments or place orders.
+BRAND-001 is complete and merged into `main` through [PR #2](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/2). The T-shirt research page and documentation were added through [PR #4](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/4), and the studio logo alt-text correction was merged through [PR #8](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/8). The audience remains a hypothesis, and comfort and affordability claims have not been validated by customer research. The page uses fictional demo product data. The persistent demo checkout is a classroom simulation only; it does not take payments, process real orders, or collect real customer information.
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 
@@ -29,9 +29,9 @@ BRAND-001 is complete and merged into `main` through [PR #2](https://github.com/
 
    Open the address printed by the server in your browser (normally `http://127.0.0.1:5173`). Leave this terminal running while you work. The agent can edit files and run checks in its separate project terminal.
 
-Save an HTML, CSS, JavaScript, or asset file under `public/` to refresh the local browser automatically; unsaved edits do not appear. A refresh resets the temporary demo bag. `npm start` is an alias for this same development mode. Press **Ctrl+C** in the terminal running the server to stop it. To switch to a plain preview, stop the server first, then use `npm run preview` and reopen its printed address. Refresh the browser yourself after saving. These commands serve your local files; publishing to GitHub Pages is a later step.
+Save an HTML, CSS, JavaScript, or asset file under `public/` to refresh the local browser automatically; unsaved edits do not appear. The demo bag is temporary and resets after refresh. A completed fictional demo order is saved in browser `localStorage` so its reference and total can be shown again after refresh. `npm start` is an alias for this same development mode. Press **Ctrl+C** in the terminal running the server to stop it. To switch to a plain preview, stop the server first, then use `npm run preview` and reopen its printed address. Refresh the browser yourself after saving. These commands serve your local files; publishing to GitHub Pages is a later step.
 
-**First success checkpoint:** open the PUREFORM storefront, choose a size, and add the shirt to the demo bag. Tell the agent what you actually see. The bag is a demonstration; it does not take payments, persist between visits, or place orders.
+**First success checkpoint:** open the PUREFORM storefront, choose a size, and add the shirt to the demo bag. Tell the agent what you actually see. The bag is a demonstration. The separate demo checkout can create a fictional confirmation, but it does not take payments or submit a real order.
 
 If a command fails, paste the real error into the same chat. If the port is in use, let the agent help you stop your earlier preview or use `PORT=5175 npm run dev`, then open its printed address. You can ask for a hint, an example, or a small recommendation at any time. You do not need to know the branding vocabulary first.
 
@@ -39,17 +39,17 @@ If a command fails, paste the real error into the same chat. If the port is in u
 
 ## Work one decision at a time
 
-PUREFORM's decisions and implementation evidence are recorded in [SPEC.md](SPEC.md); the short learner contribution and review record is in [LEARNING.md](LEARNING.md). The audience descriptions are hypotheses, not customer research. The Modernist direction, original logo, live style guide, free styling tip, and optional style-goal suggestions are part of the current storefront.
+PUREFORM's decisions and implementation evidence are recorded in [SPEC.md](SPEC.md); the short learner contribution and review record is in [LEARNING.md](LEARNING.md). The audience descriptions are hypotheses, not customer research. The Modernist direction, original logo, live style guide, free styling tip, optional style-goal suggestions, and persistent fictional demo checkout are part of the feature-branch project.
 
-`BRAND-001` is complete: issue #1 was implemented on `feature/brand-001` and merged into `main` through PR #2 on November 3, 2026. The research page and documentation were merged through PR #4 on November 9, 2026. Peer-review decisions and verification are recorded in `docs/tshirt-research.md`, `SPEC.md`, and `LEARNING.md`. There is no checkout, payment, account, or persistent bag.
+`BRAND-001` is complete: issue #1 was implemented on `feature/brand-001` and merged into `main` through PR #2 on November 3, 2026. The research page and documentation were merged through PR #4 on November 9, 2026. Peer-review decisions and verification are recorded in `docs/tshirt-research.md`, `SPEC.md`, and `LEARNING.md`. The persistent fictional demo checkout is being reviewed in [PR #12](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/12), which addresses [Issue #11](https://github.com/mfnu906-ship-it/is117-brand-studio/issues/11). It saves only fictional order data in browser `localStorage`; it does not process payments, real orders, or customer information. The feature branch has passed the local project checks; merge and GitHub Pages deployment have not yet been confirmed.
 
-Saved changes under `public/` refresh the local site; the demo bag resets when the page reloads. Use the prepared checks described below when making further changes, and record only observations that were actually made. No customer evidence or unsupported product facts should be added.
+Saved changes under `public/` refresh the local site; the demo bag resets when the page reloads, while a completed fictional demo order remains available in that browser until it is cleared. Use the prepared checks described below when making further changes, and record only observations that were actually made. No customer evidence or unsupported product facts should be added.
 
 ## What is here
 
 | File                                   | Purpose                                                                                         |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `public/index.html`                    | PUREFORM storefront with optional style goals, styling suggestions, size selector, and demo bag |
+| `public/index.html`                    | PUREFORM storefront with optional style goals, styling suggestions, size selector, demo bag, and fictional checkout |
 | `public/styleguide.html`               | Live identity board using the storefront's shared styles and assets                             |
 | `public/research.html`                 | Published PUREFORM T-shirt competitor, positioning, and audience research                       |
 | `docs/tshirt-research.md`              | Detailed T-shirt research record, assumptions, and peer-feedback decisions                      |
@@ -69,7 +69,7 @@ Positive cases check intended behavior, such as adding a selected size. Negative
 
 Checks can find defects and some accessibility barriers. They do not verify that the page and guide express the same identity; compare their logo, typography, components, and voice in the browser. They cannot prove that your audience will value the brand, that a claim is true, or that every person can use the site. Your own browser observation adds evidence; it does not stand in for customer research.
 
-After `BRAND-001`, choose **one** next cycle with less guidance: perhaps a useful brand story, a fit guide with supported information, or a richer demo bag. A real checkout would be a separate project decision.
+The current checkout is only a fictional classroom demonstration. A real checkout would be a separate project requiring secure server-side order processing and a properly reviewed payment provider.
 
 ## Publish when you keep the site
 
