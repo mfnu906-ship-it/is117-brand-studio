@@ -170,11 +170,11 @@ These methods provide useful ideas without fake scarcity, misleading discounts, 
 
 ### Demo checkout, JavaScript, and storage
 
-The current storefront has a temporary demo bag; it does not currently create orders, save a bag between visits, take payments, or provide a checkout. A persistent demo checkout is planned work, not an existing feature.
+The current storefront now includes a persistent fictional demo checkout. It validates the demo bag, creates an order reference once, and saves the reference and total in browser `localStorage` so the same confirmation can be restored after a refresh. The checkout uses fictional classroom data only; it does not take payments, transmit real orders, or collect real customer details.
 
-For the planned demonstration, JavaScript will validate the selected demo item and size, calculate the total from the displayed demo price and quantity, create an order reference once, and save the order object in the browser’s `localStorage`. The saved object will include only the demo order reference, product identifier, selected size, quantity, and total. On reload, JavaScript will read that same saved object and display its reference and total. It should not create a new reference simply because the confirmation page reloads. A clear-demo-order control can remove the saved test order when starting another test.
+In the demonstration, JavaScript validates the selected demo item and size, calculates the total from the displayed demo price and quantity, creates an order reference once, and saves the order object in the browser’s `localStorage`. The saved object will include only the demo order reference, product identifier, selected size, quantity, and total. On reload, JavaScript will read that same saved object and display its reference and total. It should not create a new reference simply because the confirmation page reloads. A clear-demo-order control can remove the saved test order when starting another test.
 
-GitHub Pages can host the static demonstration, while `localStorage` provides browser-side persistence for this limited example. This is not a real order-processing system: it will not take payment, transmit an order to a business, or store real customer details. A real checkout would need a secure server-side system and a properly reviewed payment provider.
+GitHub Pages can host the static demonstration, while `localStorage` provides browser-side persistence for this limited example. The local project checks passed after implementation: formatting, lint, HTML/CSS checks, 7 server tests, and 18 Playwright browser tests (25 tests total). This is not a real order-processing system: it will not take payment, transmit an order to a business, or store real customer details. A real checkout would need a secure server-side system and a properly reviewed payment provider.
 
 ### React documentary connection
 
@@ -205,7 +205,7 @@ A classmate reviewed User Story 5 and said the story clearly explains that a sho
 
 **Suggestion:** Add an empty-shopping-bag check so checkout is blocked and a helpful message appears when no shirt has been added.
 
-**Decision: Accepted.** I added this empty-bag scenario to Story 5's acceptance check because it prevents an empty order from being created and gives the shopper clear guidance. The classmate's feedback was a plan review; the implemented checkout has not yet been tested.
+**Decision: Accepted.** I added this empty-bag scenario to Story 5's acceptance check because it prevents an empty order from being created and gives the shopper clear guidance. The classmate's feedback was a plan review. Afterward, the checkout was implemented and the local project checks passed: 7 server tests and 18 Playwright browser tests, alongside formatting, lint, and HTML/CSS checks. The automated tests cover empty-bag blocking, multi-item totals, confirmation persistence after refresh, and clearing the saved demo order.
 
 ### Current scope and next work
 
