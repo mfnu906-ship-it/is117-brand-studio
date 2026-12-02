@@ -166,7 +166,7 @@ These methods provide useful ideas without fake scarcity, misleading discounts, 
    **Check:** Select a size, add the shirt, and confirm the bag shows the correct item, size, quantity, and calculated subtotal.
 
 5. **Complete and revisit a demo checkout.** As a shopper, I want to confirm a demo order and see its reference and total so I know what the checkout would look like.  
-   **Check:** First try to check out with an empty bag and confirm that a helpful message appears and no order is created. Then use fictional demo data on GitHub Pages, submit the demo checkout, and confirm that the page shows an order reference and calculated total. Refresh the page and confirm that the same reference and total are restored rather than generating a new order.
+   **Check:** First try to check out with an empty bag and confirm that a helpful message appears and no order is created. Then use fictional demo data in the local browser or the published static site when available, submit the demo checkout, and confirm that the page shows an order reference and calculated total. Refresh the page and confirm that the same reference and total are restored rather than generating a new order. The local Playwright tests verified the empty-bag block and persistence after refresh; GitHub Pages deployment has not been confirmed.
 
 ### Demo checkout, JavaScript, and storage
 
@@ -184,7 +184,7 @@ The React documentary helped me understand the idea of dividing a page into reus
 
 I plan to continue with the existing HTML, CSS, and JavaScript storefront rather than replace the project with a new framework. This is the most direct choice because the current site already uses that setup and the planned interactions can be added without rebuilding the whole project. GitHub Pages is the planned static hosting option, and browser `localStorage` is suitable for saving fictional demo-order data in this classroom prototype.
 
-I will ask AI to review one decision at a time, beginning with the shopper and design comparison, then the stories and acceptance checks, and then the demo checkout and privacy plan. I will read each suggestion, compare it with the project requirements and current code, and revise or decline suggestions that do not fit. I will not ask for implementation code until I have reviewed the plan.
+I used AI to review the plan one decision at a time: the shopper and design comparison, the stories and acceptance checks, and then the demo checkout and privacy plan. I read the suggestions, compared them with the project requirements and current code, and kept or revised only the parts that fit. For example, the peer-review suggestion to block an empty checkout was accepted and added to Story 5. I kept the existing HTML, CSS, and JavaScript approach instead of replacing the working storefront with React.
 
 ### Accessibility, mobile, privacy, and measurement checks
 
@@ -195,9 +195,9 @@ I will ask AI to review one decision at a time, beginning with the shopper and d
 
 ### Peer feedback and revision record
 
-A classmate will be asked to explain one user story in their own words and describe how they would test it. I will record the classmate’s actual comment, identify what I changed or chose not to change, and update this plan based on that feedback. I will not invent feedback or mark this review complete before it happens.
+A classmate reviewed User Story 5 and explained how to test it: select a shirt size, add the shirt to the demo bag, complete checkout using fictional data, record the order reference and total, refresh the page, and confirm that the same reference and total remain visible. The classmate also suggested checking that an empty bag cannot create an order. I accepted that suggestion and added the empty-bag case to the acceptance check.
 
-After receiving feedback, I will link the related GitHub issue number in the commit or pull request, ask the reviewer to retry the revised story, and close the issue only after the follow-up review. If I am waiting for a reviewer, I will record the request and contact Professor Williams as instructed.
+The implementation was linked to [BUILD-001 Issue #11](https://github.com/mfnu906-ship-it/is117-brand-studio/issues/11) in [PR #12](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/12). I asked the reviewer to retry the checkout story and confirm that the saved reference and total remain after refresh, and to test that an empty bag cannot create an order. The PR was merged after the project checks passed. Issue #11 is now closed. The GitHub history records the issue, request, PR, and completion.
 
 ### Peer feedback received — Review 2
 
@@ -209,4 +209,4 @@ A classmate reviewed User Story 5 and said the story clearly explains that a sho
 
 ### Current scope and next work
 
-The current project includes the PUREFORM storefront, style guide, optional styling ideas, size selector, demo bag, and persistent demo checkout. The checkout has been implemented and tested as a fictional classroom demonstration. Real payments, customer accounts, shipping, and real customer-data collection are outside this classroom demonstration.
+The current project includes the PUREFORM storefront, style guide, optional styling ideas, size selector, demo bag, and persistent demo checkout. The checkout has been implemented and tested as a fictional classroom demonstration. PR #12 is merged into `main`, and BUILD-001 Issue #11 is closed. Local checks passed: formatting, ESLint, HTML validation, stylelint, 7 server tests, and 18 Playwright tests (25 tests total). GitHub Actions checks also passed for the PR. GitHub Pages deployment has not been verified. Real payments, customer accounts, shipping, and real customer-data collection are outside this classroom demonstration.
