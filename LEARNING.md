@@ -5,7 +5,7 @@ AI-drafted task evidence, not a transcript or grade. This file may be public: re
 - **Feature:** BRAND-001 — complete; merged into `main` through PR #2 on 2026-11-03
 - **Date:** 2026-11-02
 - **Conversation context available:** Earlier learner decisions are included in this conversation; no customer research is recorded.
-- **Review status:** Audience, promise, archetype, voice-trait, example-line, secondary-audience, prediction, headline, support-copy, call-to-action, first-impression, homepage keyboard, stated-viewport mobile, style-guide copy/design accuracy, consistency-feature behavior, missing-size test explanation, and all seven previously pending decision/implementation/storefront-observation excerpts reviewed by learner for accuracy. These accuracy reviews do not add learning evidence beyond the contributions recorded below.
+- **Review status:** The demo-checkout implementation excerpt was reviewed by the learner for accuracy. Audience, promise, archetype, voice-trait, example-line, secondary-audience, prediction, headline, support-copy, call-to-action, first-impression, homepage keyboard, stated-viewport mobile, style-guide copy/design accuracy, consistency-feature behavior, missing-size test explanation, and all seven previously pending decision/implementation/storefront-observation excerpts reviewed by learner for accuracy. These accuracy reviews do not add learning evidence beyond the contributions recorded below.
 
 ## Student contributions
 

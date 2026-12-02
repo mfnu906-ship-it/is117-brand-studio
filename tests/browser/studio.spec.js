@@ -1,6 +1,100 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("checkout: an empty demo bag cannot create an order", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Complete Demo Checkout", exact: true })
+    .click();
+
+  await expect(page.locator("#checkout-message")).toHaveText(
+    "Your demo bag is empty. Add a shirt before checkout.",
+  );
+  await expect(page.locator("#checkout-confirmation")).toBeHidden();
+  expect(
+    await page.evaluate(() => localStorage.getItem("pureform-demo-order")),
+  ).toBeNull();
+});
+
+test("checkout: totals multiple items and shows a confirmation", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  for (const size of ["M", "M", "L"]) {
+    await page.locator(`input[name="size"][value="${size}"]`).check();
+    await page
+      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .click();
+  }
+
+  await expect(page.locator("#checkout-quantity")).toHaveText("Quantity: 3");
+  await expect(page.locator("#checkout-total")).toHaveText("Total: $84.00 USD");
+  await page
+    .getByRole("button", { name: "Complete Demo Checkout", exact: true })
+    .click();
+
+  await expect(page.locator("#checkout-confirmation")).toBeVisible();
+  await expect(page.locator("#order-total")).toHaveText(
+    "Order total: $84.00 USD",
+  );
+  await expect(page.locator("#bag-count")).toHaveText("0");
+});
+
+test("checkout: saved confirmation survives refresh with the same reference", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator('input[name="size"][value="M"]').check();
+  await page
+    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Complete Demo Checkout", exact: true })
+    .click();
+
+  const reference = await page.locator("#order-reference").textContent();
+  await expect(page.locator("#order-total")).toHaveText(
+    "Order total: $28.00 USD",
+  );
+
+  await page.reload();
+
+  await expect(page.locator("#checkout-confirmation")).toBeVisible();
+  await expect(page.locator("#order-reference")).toHaveText(reference);
+  await expect(page.locator("#order-total")).toHaveText(
+    "Order total: $28.00 USD",
+  );
+  await expect(page.locator("#checkout-quantity")).toHaveText("Quantity: 1");
+  await expect(page.locator("#checkout-total")).toHaveText("Total: $28.00 USD");
+  await expect(page.locator("#bag-count")).toHaveText("0");
+});
+
+test("checkout: clearing a saved demo order removes its confirmation and storage", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator('input[name="size"][value="L"]').check();
+  await page
+    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Complete Demo Checkout", exact: true })
+    .click();
+
+  await page
+    .getByRole("button", { name: "Clear Demo Order", exact: true })
+    .click();
+
+  await expect(page.locator("#checkout-confirmation")).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Complete Demo Checkout", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => localStorage.getItem("pureform-demo-order")),
+  ).toBeNull();
+});
+
 test("negative: choosing no size explains the problem and keeps the bag empty", async ({
   page,
 }) => {

@@ -215,11 +215,57 @@
             Empty demo bag
           </button>
           <p class="field-help">
-            The bag resets when this page reloads. There is no checkout.
+            Your demo bag resets when this page reloads. Completed demo orders
+            stay saved in this browser.
           </p>
         </div>
       </section>
+      <section
+        id="demo-checkout"
+        class="checkout-section wrap"
+        aria-labelledby="checkout-title"
+      >
+        <div>
+          <p class="eyebrow">A simple shopping experience</p>
+          <h2 id="checkout-title">Demo checkout.</h2>
+        </div>
 
+        <div class="checkout-details">
+          <div class="checkout-summary">
+            <p>PUREFORM White T-shirt</p>
+            <p>Price per shirt: $28.00 USD</p>
+            <p id="checkout-quantity">Quantity: 0</p>
+            <p id="checkout-total" class="checkout-total">Total: $0.00 USD</p>
+          </div>
+
+          <p
+            id="checkout-message"
+            class="checkout-message"
+            role="status"
+            aria-live="polite"
+          >
+            Add a shirt to your demo bag to continue.
+          </p>
+
+          <button
+            id="complete-checkout"
+            class="button button-primary"
+            type="button"
+          >
+            Complete Demo Checkout
+          </button>
+
+          <div id="checkout-confirmation" class="checkout-confirmation" hidden>
+            <h3>Demo order confirmed!</h3>
+            <p id="order-reference"></p>
+            <p id="order-total"></p>
+            <p>This is a fictional classroom order. No payment was made.</p>
+            <button id="clear-demo-order" class="text-button" type="button">
+              Clear Demo Order
+            </button>
+          </div>
+        </div>
+      </section>
       <section class="starter-next wrap" aria-labelledby="next-title">
         <p class="eyebrow">For the person building this site</p>
         <h2 id="next-title">The shirt stays.<br />The story is your work.</h2>
