@@ -209,5 +209,5 @@ A classmate reviewed User Story 5 and said the story clearly explains that a sho
 
 ### Current scope and next work
 
-The current project already has the PUREFORM storefront, style guide, optional styling ideas, size selector, and temporary demo bag. The persistent demo checkout described above is planned work and still needs to be implemented and tested. Real payments, customer accounts, shipping, and real customer-data collection are outside this classroom demonstration.
+The current project includes the PUREFORM storefront, style guide, optional styling ideas, size selector, demo bag, and persistent demo checkout. The checkout has been implemented and tested as a fictional classroom demonstration. Real payments, customer accounts, shipping, and real customer-data collection are outside this classroom demonstration.
 
