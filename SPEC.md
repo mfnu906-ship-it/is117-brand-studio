@@ -210,3 +210,38 @@ A classmate reviewed User Story 5 and said the story clearly explains that a sho
 ### Current scope and next work
 
 The current project includes the PUREFORM storefront, style guide, optional styling ideas, size selector, demo bag, and persistent demo checkout. The checkout has been implemented and tested as a fictional classroom demonstration. PR #12 is merged into `main`, and BUILD-001 Issue #11 is closed. Local checks passed: formatting, ESLint, HTML validation, stylelint, 7 server tests, and 18 Playwright tests (25 tests total). GitHub Actions checks also passed for the PR. GitHub Pages deployment has not been verified. Real payments, customer accounts, shipping, and real customer-data collection are outside this classroom demonstration.
+
+
+## Review 3 — Build A/B
+
+### Two live storefront versions
+
+Both versions use the same PUREFORM T-shirt and demo purchase flow so they can be compared:
+
+- **Build A:** https://mfnu906-ship-it.github.io/is117-brand-studio/build-a.html
+- **Build B:** https://mfnu906-ship-it.github.io/is117-brand-studio/build-b.html
+
+### Purchase checks
+
+I tested a demo purchase in each version using fictional information. Both purchases were successful, and after refreshing the same browser, both orders appeared in order history.
+
+| Version | Demo order reference | Total | Result |
+| --- | --- | ---: | --- |
+| Build A | PF-MX8BG3F8 | $28.00 | Order appeared in history after refresh |
+| Build B | PF-MX8BH3NV | $28.00 | Order appeared in history after refresh |
+
+The project check command, `npm run check`, passed. It included Prettier, ESLint, HTML validation, Stylelint, 7 server tests, and 18 Playwright tests.
+
+### Classmate feedback and launch choice
+
+A classmate independently tried buying the same shirt in both versions and checked that the order information remained after refreshing. The classmate preferred **Build B** because the product information and checkout layout were more organized and easier to follow. No specific hesitation or confusion was reported during the test.
+
+**Launch choice: Build B.** I would choose it because the information and checkout are easier to follow. The classmate also suggested considering a quantity selector and making checkout easier to access. I recorded these as possible future improvements rather than changes made in this review.
+
+### GitHub record
+
+- [Issue #13 — Review 3 Build A/B](https://github.com/mfnu906-ship-it/is117-brand-studio/issues/13) — task, test evidence, classmate feedback, and launch decision.
+- [PR #14 — Build and compare PUREFORM storefront versions](https://github.com/mfnu906-ship-it/is117-brand-studio/pull/14) — merged implementation.
+- Commit: `9e3a820` — `Build and compare PUREFORM storefront versions`.
+- GitHub Actions `Check and publish` run #46 passed.
+
