@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PUREFORM's clean, everyday T-shirt storefront."
+    />
+    <title>PUREFORM — Build A</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="shop.js" defer></script>
+    <script src="order-history.js" defer></script>
+  </head>
+  <body data-build="a">
+    <div class="build-switcher">
+      Review 3 comparison:
+      <a href="build-a.html">Build A</a> |
+      <a href="build-b.html">Build B</a>
+    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="starter-notice" aria-label="Brand status">
+      <span
+        ><strong
+          >PUREFORM creates simple, comfortable T-shirts for everyday
+          wear.</strong
+        >
+        Product information is provided for classroom demonstration only.</span
+      >
+      <a href="studio.html"
+        >Enter the studio <span aria-hidden="true">↗</span></a
+      >
+    </aside>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="PUREFORM storefront home"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="PUREFORM logo with a geometric P symbol and wordmark"
+          width="430"
+          height="120"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html" aria-current="page">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="studio.html"
+          >Studio <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
+        >Demo bag <span id="bag-count" class="bag-count">0</span></a
+      >
+    </header>
+
+    <main id="main">
+      <section class="storefront-hero wrap" aria-labelledby="hero-title">
+        <div class="storefront-hero-copy">
+          <p class="eyebrow">PUREFORM / EVERYDAY ESSENTIALS</p>
+          <h1 id="hero-title">Simplicity Looks Good on You.</h1>
+          <a class="button button-primary hero-action" href="#product">
+            Shop the T-Shirt <span aria-hidden="true">↘</span>
+          </a>
+        </div>
+        <p class="hero-support">
+          Comfortable, versatile everyday essentials made to fit your style,
+          your routine, and your budget.
+        </p>
+      </section>
+
+      <section
+        id="product"
+        class="product-section wrap"
+        aria-labelledby="product-title"
+      >
+        <div class="product-visual">
+          <div class="visual-label">
+            <span>001 / The starting point</span><span>Unbranded</span>
+          </div>
+          <img
+            class="shirt-image"
+            src="assets/white-shirt.svg"
+            alt="Plain white, unbranded short-sleeved T-shirt"
+            width="800"
+            height="880"
+            fetchpriority="high"
+          />
+          <div class="image-caption">
+            <span>One product. Room for your point of view.</span
+            ><span aria-hidden="true">↙</span>
+          </div>
+        </div>
+        <div class="product-information">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Neutral product
+            / demo only
+          </p>
+          <h2 id="product-title">The white<br />T-shirt.</h2>
+          <p class="product-intro">A plain shirt. A place to begin.</p>
+          <p class="muted product-description">
+            PUREFORM is developing simple everyday T-shirts for young adults.
+            This page uses fictional product data and a temporary demo bag.
+          </p>
+          <aside class="styling-tip" aria-label="Free styling tip">
+            <p class="styling-tip-label">Free styling tip</p>
+            <p class="styling-tip-copy">
+              Try a white tee with denim and a layer you already own.
+            </p>
+          </aside>
+          <fieldset class="style-goal" aria-describedby="style-goal-help">
+            <legend>Choose an optional style goal</legend>
+            <p id="style-goal-help" class="field-help">
+              Pick one to see a styling idea, or skip it and shop as usual.
+            </p>
+            <div class="style-goal-options">
+              <label class="style-goal-option">
+                <input type="radio" name="style-goal" value="simple" />
+                <span class="style-goal-choice">Keep my outfit simple</span>
+              </label>
+              <label class="style-goal-option">
+                <input type="radio" name="style-goal" value="match" />
+                <span class="style-goal-choice"
+                  >Match this with clothes I own</span
+                >
+              </label>
+            </div>
+            <p
+              id="style-goal-suggestion"
+              class="style-goal-suggestion"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+          </fieldset>
+          <div class="price-row">
+            <p class="price">$28 <span>USD</span></p>
+            <span class="micro-label">Fictional demo price</span>
+          </div>
+          <form id="product-form" class="product-form" novalidate>
+            <fieldset aria-describedby="size-help size-error">
+              <legend>Choose a size</legend>
+              <p id="size-help" class="field-help">
+                Demo sizes: S, M, L, and XL.
+              </p>
+              <div class="size-options">
+                <label class="size-option"
+                  ><input type="radio" name="size" value="S" /><span
+                    >S</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="M" /><span
+                    >M</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="L" /><span
+                    >L</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="XL" /><span
+                    >XL</span
+                  ></label
+                >
+              </div>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+            <button class="button button-primary add-button" type="submit">
+              Add to demo bag <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <p class="demo-disclaimer">
+            A classroom interaction, using fictional product data. No order,
+            payment, or personal information is collected.
+          </p>
+          <dl class="product-facts">
+            <div>
+              <dt>Color</dt>
+              <dd>White</dd>
+            </div>
+            <div>
+              <dt>Brand identity</dt>
+              <dd>PUREFORM</dd>
+            </div>
+            <div>
+              <dt>Product claims</dt>
+              <dd>None supplied</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section
+        id="demo-bag"
+        class="bag-section wrap"
+        aria-labelledby="bag-title"
+      >
+        <div>
+          <p class="eyebrow">A small working interaction</p>
+          <h2 id="bag-title">Your demo bag.</h2>
+        </div>
+        <div class="bag-details">
+          <p
+            id="bag-status"
+            class="bag-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Your demo bag is empty. Choose a size to try it.
+          </p>
+          <ul id="bag-items" class="bag-items"></ul>
+          <button id="clear-bag" class="text-button" type="button" disabled>
+            Empty demo bag
+          </button>
+          <p class="field-help">
+            Your demo bag resets when this page reloads. Completed demo orders
+            stay saved in this browser.
+          </p>
+        </div>
+      </section>
+      <section
+        id="demo-checkout"
+        class="checkout-section wrap"
+        aria-labelledby="checkout-title"
+      >
+        <div>
+          <p class="eyebrow">A simple shopping experience</p>
+          <h2 id="checkout-title">Demo checkout.</h2>
+        </div>
+
+        <div class="checkout-details">
+          <div class="checkout-summary">
+            <p>PUREFORM White T-shirt</p>
+            <p>Price per shirt: $28.00 USD</p>
+            <p id="checkout-quantity">Quantity: 0</p>
+            <p id="checkout-total" class="checkout-total">Total: $0.00 USD</p>
+          </div>
+
+          <p
+            id="checkout-message"
+            class="checkout-message"
+            role="status"
+            aria-live="polite"
+          >
+            Add a shirt to your demo bag to continue.
+          </p>
+
+          <button
+            id="complete-checkout"
+            class="button button-primary"
+            type="button"
+          >
+            Complete Demo Checkout
+          </button>
+
+          <div id="checkout-confirmation" class="checkout-confirmation" hidden>
+            <h3>Demo order confirmed!</h3>
+            <p id="order-reference"></p>
+            <p id="order-total"></p>
+            <p>This is a fictional classroom order. No payment was made.</p>
+            <button id="clear-demo-order" class="text-button" type="button">
+              Clear Demo Order
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="order-history-section wrap"
+        aria-labelledby="order-history-title"
+      >
+        <p class="eyebrow">Saved in this browser</p>
+        <h2 id="order-history-title">Demo order history.</h2>
+        <p class="field-help">
+          Fictional classroom orders from both storefront versions.
+        </p>
+        <ul id="order-history-list" class="bag-items">
+          <li>No demo orders saved yet.</li>
+        </ul>
+      </section>
+      <section class="starter-next wrap" aria-labelledby="next-title">
+        <p class="eyebrow">For the person building this site</p>
+        <h2 id="next-title">The shirt stays.<br />The story is your work.</h2>
+        <div>
+          <p>
+            Choose who this is for, decide what the brand should express, and
+            make those choices visible. Keep the storefront and its
+            <a href="styleguide.html">live style guide</a> in sync.
+          </p>
+          <a class="button button-secondary" href="studio.html"
+            >See the studio brief <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        IS117 Brand Studio <span class="footer-separator"> / </span>
+        PUREFORM draft
+      </p>
+      <p class="footer-tagline">Fictional product. Real design decisions.</p>
+      <a href="https://github.com/kaw393939/is117-brand-studio#readme"
+        >Project README <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </body>
+</html>

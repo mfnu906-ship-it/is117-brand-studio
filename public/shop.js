@@ -23,7 +23,10 @@
 
   const sizes = ["S", "M", "L", "XL"];
   const price = 28;
-  const storageKey = "pureform-demo-order";
+  const buildName = document.body.dataset.build;
+  const storageKey = buildName
+    ? `pureform-demo-order-${buildName}`
+    : "pureform-demo-order";
   const bag = [];
 
   styleGoal?.addEventListener("change", (event) => {
